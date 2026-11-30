@@ -29,7 +29,7 @@ const privacyEn = pathFor('privacy', 'en');
 
       <div class="mb-10">
         <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Adatkezelési tájékoztató</h1>
-        <p class="text-sm text-muted">Közzétéve: 2026. szeptember 9. · Utoljára frissítve: 2026. november 16. · Hatályos: 2026. október 19-től · Digitallwork.hu Kft. (cégjegyzékszám: 01-09-426906, adószám: 32489819-2-43)</p>
+        <p class="text-sm text-muted">Közzétéve: 2026. szeptember 9. · Utoljára frissítve: 2026. november 30. · Hatályos: 2026. november 30-tól · Digitallwork.hu Kft. (cégjegyzékszám: 01-09-426906, adószám: 32489819-2-43)</p>
         <p class="text-sm text-muted mt-2">
           <strong class="text-dark">A TikTok- és a YouTube-integrációról szóló pontok (2.13., 2.14., 11.2., 11.3.),
           valamint a poszt-kiemelésről szóló 2.4.1. pont a közzététel napjától, az adott csatorna, illetve a Meta
@@ -109,6 +109,7 @@ const privacyEn = pathFor('privacy', 'en');
                 <div class="meta-row"><span class="meta-label">Cél</span><span class="meta-value">a felhasználói fiók létrehozása és kezelése, a Szolgáltatás nyújtása, számlázás</span></div>
                 <div class="meta-row"><span class="meta-label">Jogalap</span><span class="meta-value">szerződés teljesítése (GDPR 6. cikk (1) b)); a számlázás körében jogi kötelezettség teljesítése (6. cikk (1) c))</span></div>
                 <div class="meta-row"><span class="meta-label">Telefonszám</span><span class="meta-value">a fiók létrehozásakor megadható, de <strong class="text-dark">nem kötelező</strong>: üresen hagyva is regisztrálhatsz. Arra használjuk, hogy felhívjunk, ha elakadsz a beállításnál, és segítsünk a beüzemelésben vagy a használatban. A számot a csapatunk látja az ügyféladatok között. <strong class="text-dark">Nem kerül a számlára, nem adjuk át a fizetési szolgáltatónak (Stripe), és marketingre sem használjuk.</strong> Ugyanaddig őrizzük, mint a fiókod többi adatát (lásd a 7. pontot). A honlapi jelentkezésnél megadott telefonszámról a 2.9. pont szól.</span></div>
+                <div class="meta-row"><span class="meta-label">Belépési napok</span><span class="meta-value">A szolgáltatás használatának napjait (belépés) a fiókod élete alatt és a megszűnés után 1 évig tároljuk ügyfélszolgálati célból; utána csak névtelen statisztika marad. Cél: ügyfélszolgálat, a Szolgáltatás javítása. Jogalap: jogos érdek (GDPR 6. cikk (1) f)).</span></div>
               </div>
             </div>
 
@@ -773,6 +774,7 @@ const privacyEn = pathFor('privacy', 'en');
             <li><strong class="text-dark">Google Search Console keresési adatok:</strong> legfeljebb 16 hónap, azt követően automatikus törlés; a bekötés lekapcsolásakor a hozzáférés azonnal megszűnik.</li>
             <li><strong class="text-dark">Google Analytics forgalmi adatok:</strong> legfeljebb 16 hónap; a fiók leválasztásakor a hozzáférési kulcsot és minden Google Analytics-adatot azonnal töröljük.</li>
             <li><strong class="text-dark">Számlázási adatok:</strong> 8 év (a számvitelről szóló 2000. évi C. törvény alapján).</li>
+            <li><strong class="text-dark">Belépési napok:</strong> ügyfélszolgálat és a Szolgáltatás javítása, jogos érdek alapján; a fiók fennállásáig és a megszűnését követő 1 évig, utána anonimizálva (csak névtelen statisztika marad).</li>
             <li><strong class="text-dark">Műveleti napló:</strong> a fiók fennállásáig, illetve ameddig a hibakereséshez, a kreditfelhasználás elszámolásához és a visszaélés-megelőzéshez szükséges; ezt követően törölve.</li>
             <li><strong class="text-dark">Adat-audit napló:</strong> legfeljebb 90 nap (automatikus törlés).</li>
             <li><strong class="text-dark">Hibanapló (Sentry):</strong> legfeljebb 90 nap.</li>
@@ -955,13 +957,19 @@ const privacyEn = pathFor('privacy', 'en');
             hatálybalépés előtt legalább <strong class="text-dark">15 nappal</strong> közzétesszük; új adatfeldolgozó
             bekötéséről az ÁSZF <a href={`${terms}#melleklet-1`}>1. számú mellékletének</a> 9. pontja szerint legalább
             <strong class="text-dark">30 nappal</strong> előre értesítést teszünk közzé. Ez a változat
-            <strong class="text-dark">2026. október 19-től</strong> hatályos (közzététel: 2026. szeptember 9., utolsó frissítés: 2026. november 16.). A
+            <strong class="text-dark">2026. november 30-tól</strong> hatályos (közzététel: 2026. szeptember 9., utolsó frissítés: 2026. november 30.). A
             tájékoztató magyar és angol nyelven érhető el; eltérés esetén a
             <strong class="text-dark">magyar szöveg az irányadó</strong>.
           </p>
 
           <p class="font-semibold text-dark text-sm mt-6 mb-1">12.1. Változásnapló</p>
           <ul>
+            <li>
+              <strong class="text-dark">2026. november 30.</strong> — A 2.1. pont kiegészült a
+              <strong class="text-dark">belépési napokkal</strong>: a szolgáltatás használatának napjait a fiók élete alatt
+              és a megszűnés után 1 évig tároljuk ügyfélszolgálati célból, jogos érdek alapján; utána csak névtelen
+              statisztika marad. Ehhez igazodott a 7. pont. Új adatfeldolgozó nincs. Közzétéve és hatályos: 2026. november 30.
+            </li>
             <li>
               <strong class="text-dark">2026. november 16.</strong> — A 2.1. pont kiegészült a
               <strong class="text-dark">telefonszámmal</strong>: a fiók létrehozásakor megadható, de nem kötelező.
