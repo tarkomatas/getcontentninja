@@ -53,6 +53,7 @@ const t = {
     strike: '39.990 Ft',
     annualTotal: '399.900 Ft + ÁFA / év, egy összegben',
     creditMonthly: '500 AI kredit havonta (megújul)',
+    creditRollover: 'A fel nem használt kredited 3 hónapig megmarad.',
     creditAnnual: '6.000 AI kredit egy évre (egyben)',
     features: [
       'Az összes modul: posztírás, blogcikk, Shopgrade, hírlevél, kép- és videógenerálás',
@@ -94,6 +95,7 @@ const t = {
     strike: '39,990 HUF',
     annualTotal: '399,900 HUF + VAT / year, in one instalment',
     creditMonthly: '500 AI credits per month (renewing)',
+    creditRollover: 'Your unused credits stay with you for 3 months.',
     creditAnnual: '6,000 AI credits for the year (in one go)',
     features: [
       'All modules: post writing, blog articles, Shopgrade, newsletters, image and video generation',
@@ -138,7 +140,7 @@ const t = {
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-    <!-- Előfizetés – a csúszka CSAK az árat és a kredit sorát váltja -->
+    <!-- Előfizetés – a csúszka CSAK az árat és a kredit sorait váltja -->
     <div class={`${cardBg} rounded-[16px] border-2 border-success/40 p-5 sm:p-8 shadow-card flex flex-col h-full hover:shadow-card-hover transition-all`}>
       <h3 class="text-xl font-bold mb-4 text-dark">{t.planTitle}</h3>
 
@@ -161,6 +163,12 @@ const t = {
             <span class="material-symbols-outlined text-success text-[14px]">check</span>
           </div>
           <span class="text-body font-medium">{t.creditMonthly}</span>
+        </li>
+        <li class="flex items-center gap-3 cycle-monthly">
+          <div class="w-6 h-6 rounded-full bg-success/10 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-success text-[14px]">check</span>
+          </div>
+          <span class="text-body font-medium">{t.creditRollover}</span>
         </li>
         <li class="flex items-center gap-3 cycle-annual">
           <div class="w-6 h-6 rounded-full bg-success/10 flex items-center justify-center shrink-0">
