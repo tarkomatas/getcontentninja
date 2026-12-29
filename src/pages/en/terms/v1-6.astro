@@ -1,0 +1,634 @@
+---
+/*
+ * ARCHÍV PÉLDÁNY — az ÁSZF 1.6. verziójának befagyasztott másolata.
+ *
+ * A <BaseLayout> alatti szöveget SOHA ne szerkeszd: ennek az a célja, hogy egy
+ * későbbi vitában megállapítható legyen, mit fogadott el a Felhasználó (az app
+ * a profiles.terms_version mezőben ezt a verziószámot tárolja).
+ * Új verzió = ÚJ fájl (v1-7.astro), nem ennek az átírása.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { pathFor } from '../../../i18n/routes';
+
+const locale = 'en';
+const page = 'terms';
+const title = 'Terms of Service – Content Ninja · 1.6';
+const description =
+  'Terms of Service governing the business use of the Content Ninja AI content generation, publishing and newsletter service, including the Annex on data processing.';
+
+// Kereszthivatkozások MINDIG az azonos nyelvű dokumentumra (brief §6.6).
+const privacy = pathFor('privacy', locale);
+const dataDeletion = pathFor('dataDeletion', locale);
+const pricing = pathFor('pricing', locale);
+const termsHu = '/hu/aszf/v1-6/';
+const archiveCanonical = new URL('/en/terms/v1-6/', Astro.site!).href;
+---
+
+<BaseLayout locale={locale} page={page} title={title} description={description}
+  noindex canonical={archiveCanonical}>
+  <Header locale={locale} page={page} />
+
+  <main class="py-20 md:py-28 px-4 md:px-10">
+        <div class="max-w-[760px] mx-auto">
+
+            <div class="rounded-[12px] border border-primary/30 bg-primary/5 px-5 py-4 mb-8">
+                <p class="text-sm text-dark font-bold">Permanent copy of version 1.6 of the Terms.</p>
+                <p class="text-sm text-body mt-1 leading-relaxed">This text is
+                    <strong class="text-dark">effective from 13 January 2027</strong> (published on 29 December
+                    2026). The copy is
+                    preserved as a permanent reference so that a later version cannot overwrite it. The Terms
+                    currently in force are available at
+                    <a href="/en/terms/" class="text-primary underline">/en/terms/</a>.</p>
+            </div>
+
+            <a href="/en/"
+                class="inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary transition-colors mb-8">
+                <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                Back to homepage
+            </a>
+
+            <div class="mb-10">
+                <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Terms of Service</h1>
+                <p class="text-sm text-muted">Version 1.6 · Published: 29 December 2026 · Effective: 13 January
+                    2027</p>
+                <p class="text-sm text-muted mt-1">Version 1.6 changes the rule on the AI credit allowance of the
+                    monthly subscription: under Section 4.8 a), unused monthly credits may be used for a total of
+                    three months. The previous version 1.5 is in force from 20 October 2026 to 12 January 2027.</p>
+                <p class="text-sm text-muted mt-2">
+                    These Terms are drawn up in Hungarian and English. In case of any discrepancy, the
+                    <a href={termsHu} class="text-primary underline">Hungarian text</a> prevails.
+                </p>
+            </div>
+
+            <div class="bg-card rounded-[16px] border border-border shadow-card divide-y divide-border">
+
+                <!-- 1. -->
+                <div class="p-8 doc-section">
+                    <h2>1. Service Provider details</h2>
+                    <dl class="space-y-2 text-sm">
+                        <div class="flex flex-col sm:flex-row sm:gap-4">
+                            <dt class="text-muted w-44 shrink-0">Company name</dt>
+                            <dd class="text-dark font-medium">Digitallwork.hu Kft.</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:gap-4">
+                            <dt class="text-muted w-44 shrink-0">Registered office</dt>
+                            <dd class="text-dark font-medium">1118 Budapest, Pálinkás Antal u. 3/A FSZ/8, Hungary</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:gap-4">
+                            <dt class="text-muted w-44 shrink-0">Company registration no.</dt>
+                            <dd class="text-dark font-medium">01-09-426906</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:gap-4">
+                            <dt class="text-muted w-44 shrink-0">Tax number</dt>
+                            <dd class="text-dark font-medium">32489819-2-43</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:gap-4">
+                            <dt class="text-muted w-44 shrink-0">E-mail</dt>
+                            <dd><a href="mailto:support@getcontentninja.com">support@getcontentninja.com</a></dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:gap-4">
+                            <dt class="text-muted w-44 shrink-0">Phone</dt>
+                            <dd><a href="tel:+36202838831">+36 20 283 8831</a></dd>
+                        </div>
+                    </dl>
+                    <p class="mt-4">These Terms of Service (the “Terms”) govern the use of the Content Ninja service
+                        (the “Service”) provided by Digitallwork.hu Kft. (the “Provider”, “we”). By registering for or
+                        using the Service, you (the “User”) agree to be bound by these Terms.</p>
+                </div>
+
+                <!-- 2. -->
+                <div class="p-8 doc-section">
+                    <h2>2. Description of the Service</h2>
+                    <p>2.1. Content Ninja is a software-as-a-service (SaaS) product that uses artificial intelligence
+                        to create marketing content for online stores and publishes it, on the schedule set by the
+                        User, to the channels the User has connected. In particular, the Service allows the User to:</p>
+                    <ul>
+                        <li>a) create <strong class="text-dark">social media content</strong> (text, images, animation,
+                            video, narrated video) and publish it — on a schedule or immediately — to the social
+                            channels connected by the User: currently Facebook Pages, Instagram business accounts,
+                            <strong class="text-dark">TikTok accounts</strong> and
+                            <strong class="text-dark">YouTube channels</strong>; the current list of supported
+                            channels is available on the Provider’s website;</li>
+                        <li>b) create and send <strong class="text-dark">newsletters</strong> through the User’s
+                            <strong class="text-dark">own newsletter provider account</strong> (currently MailerLite or
+                            SalesAutopilot);</li>
+                        <li>c) create and publish <strong class="text-dark">blog articles</strong> to the blog of the
+                            User’s <strong class="text-dark">own webshop or to the User’s own website</strong>, where it
+                            runs on one of the webshop platforms or content management systems supported by the
+                            Service (e.g. WordPress); the current list of these is available on the Provider’s
+                            website;</li>
+                        <li>d) <strong class="text-dark">rewrite product descriptions and category page copy</strong>
+                            and, upon the User’s approval, write them back to the User’s webshop;</li>
+                        <li>e) create <strong class="text-dark">advertising creatives</strong> (copy and visuals).
+                            If the User connects their own Meta ad account, the Service
+                            <strong class="text-dark">creates and manages ads at Meta</strong> on the User’s behalf and
+                            on their instruction (for example, post boosting, see Section 7.6). On other ad
+                            platforms, placing the ad remains the User’s task;</li>
+                        <li>f) perform <strong class="text-dark">keyword and topic research</strong>, manage knowledge
+                            sources, use the marketing calendar, and view the performance statistics and comments of
+                            published content;</li>
+                        <li>g) use the <strong class="text-dark">AI assistant (“Ninja AI”)</strong>, which performs
+                            operations inside the Service on the User’s instruction and stores the information needed
+                            for that work.</li>
+                    </ul>
+                    <p class="mt-2">2.2. The features under points b)–d) <strong class="text-dark">write into the
+                        User’s own external systems</strong> (webshop, website, newsletter provider). The Provider performs
+                        these operations solely on the User’s instruction and with the User’s approval.</p>
+                    <p class="mt-2">2.3. The Service is provided exclusively online, through the web interface made
+                        available by the Provider at <a href="https://app.getcontentninja.com" target="_blank"
+                            rel="noopener">app.getcontentninja.com</a>.</p>
+                    <p class="mt-2">2.4. The Provider may improve, extend or otherwise modify individual features of
+                        the Service over time, provided that the essential character of the Service is preserved
+                        during a paid subscription period.</p>
+                </div>
+
+                <!-- 3. -->
+                <div class="p-8 doc-section">
+                    <h2>3. Registration and user account</h2>
+                    <p>3.1. Use of the Service requires registration. The contract between the Provider and the User
+                        is concluded when the User registers and starts a subscription, thereby accepting these
+                        Terms.</p>
+                    <p class="mt-2">3.2. The Service may be used <strong class="text-dark">for business purposes
+                        only</strong>. Only a <strong class="text-dark">legal entity, sole proprietor or other
+                        organisation</strong> using the Service within its trade, business, craft or profession may be
+                        a User. The Service is not available to consumers.</p>
+                    <p class="mt-2">3.3. By registering, the User <strong class="text-dark">declares that it is not
+                        acting as a consumer</strong> and that it is authorised to conclude a contract on behalf of
+                        the business it represents. The User must provide the business details required for invoicing
+                        (business name, registered address, tax number).</p>
+                    <p class="mt-2">3.4. If it later transpires that the User does not meet the conditions of Section
+                        3.2, the Provider may terminate the contract with immediate effect and close the account. This
+                        does not affect any rights the User has under mandatory law.</p>
+                    <p class="mt-2">3.5. The User must provide accurate and up-to-date information during registration
+                        and keep it current.</p>
+                    <p class="mt-2">3.6. The User is responsible for the security of their account and for all
+                        activity carried out through it. Login credentials must be kept confidential and must not be
+                        shared with third parties. The User must notify the Provider without delay if they suspect
+                        unauthorised access to their account.</p>
+                </div>
+
+                <!-- 4. -->
+                <div class="p-8 doc-section">
+                    <h2>4. Subscription, fees and payment</h2>
+                    <p>4.1. The Service is offered on a subscription basis in several tiers and in
+                        <strong class="text-dark">two billing cycles — as a monthly or as an annual
+                        subscription</strong>. Each subscription includes access to the system and the allowance
+                        of AI credits belonging to the chosen tier.</p>
+                    <p class="mt-2">4.2. The amounts of the subscription fees are set out in the Provider’s
+                        <strong class="text-dark">price list in force from time to time</strong>, available on the
+                        Provider’s website (<a href={pricing}>getcontentninja.com/en/pricing/</a>) and at checkout.
+                        A subscription is governed by the fee shown at checkout when it is taken out; any later
+                        change to the fee is governed by Section 4.12.</p>
+                    <p class="mt-2">The fee for the annual subscription is <strong class="text-dark">ten
+                        times</strong> the list price of the monthly subscription. The Provider may also agree an
+                        individual monthly fee; in that case the fee for the annual subscription is
+                        <strong class="text-dark">ten times</strong> the individually agreed monthly fee.</p>
+                    <p class="mt-2">4.3. The <strong class="text-dark">annual subscription covers a single,
+                        uninterrupted subscription term of 12 months</strong>, the fee for which the Provider invoices
+                        <strong class="text-dark">in one lump sum, in advance</strong>, at the start of the term and
+                        upon each renewal. The fee for the monthly subscription is likewise invoiced in advance, on a
+                        monthly basis.</p>
+                    <p class="mt-2">4.4. The applicable fees are shown on the pricing page and at checkout. As the
+                        Service is available to businesses only, prices are indicated as
+                        <strong class="text-dark">net amounts</strong> plus VAT at the applicable rate. The Provider
+                        issues an <strong class="text-dark">electronic invoice</strong> for each payment and sends it
+                        by e-mail.</p>
+                    <p class="mt-2">4.5. The subscription <strong class="text-dark">renews automatically</strong> at
+                        the end of each subscription term — monthly subscriptions every month, annual subscriptions
+                        every twelve months — unless the User cancels it before the end of the term (see Section 5).</p>
+                    <p class="mt-2">4.6. Payment is processed by the payment provider Stripe. The Provider does not
+                        store or process card or payment data; such data is handled exclusively by Stripe.</p>
+                    <p class="mt-2">4.7. <strong class="text-dark">Coupon codes.</strong> From time to time the
+                        Provider may offer coupon-code discounts that reduce the fee for the first subscription
+                        period. A coupon code grants a <strong class="text-dark">discount fixed in Hungarian
+                        forints</strong>, the value of which the Provider calculates from
+                        <strong class="text-dark">the monthly list price</strong> — or, where an individual price
+                        applies, from the individually agreed monthly fee; that amount is
+                        <strong class="text-dark">the same</strong> for a monthly and for an annual subscription. The
+                        conditions, amount and validity of coupon codes are determined by the Provider, and a discount
+                        can only be claimed by entering a valid coupon code.</p>
+                    <p class="mt-2"><strong class="text-dark">Trial period.</strong> The Provider may also issue a
+                        coupon code granting a trial period. The trial period lasts
+                        <strong class="text-dark">7 days</strong>, during which the User may use
+                        <strong class="text-dark">100 credits</strong>, and it is available for both billing cycles.
+                        At the end of the trial period the subscription starts according to the cycle chosen and the
+                        Provider <strong class="text-dark">invoices the full fee</strong> for that cycle — in the case
+                        of an annual subscription, therefore, the full annual fee — unless the User cancels the
+                        subscription before the trial period ends. A trial period starts only with a valid trial
+                        coupon code.</p>
+                    <p class="mt-2">4.8. <strong class="text-dark">The AI credit allowance included in the
+                        subscription fee.</strong> The allowance is made available differently depending on the
+                        billing cycle:</p>
+                    <ul>
+                        <li>a) under a <strong class="text-dark">monthly subscription</strong> the allowance is
+                            <strong class="text-dark">replenished every month</strong>; unused monthly credits
+                            <strong class="text-dark">may be used for a total of three months</strong>: the month in
+                            which they are granted and the following two months. Credits granted earlier are always
+                            used first. If the subscription is cancelled, the accumulated credits may be used until
+                            the end of the subscription period paid for, and if a payment fails, until the end of the
+                            7-day grace period, after which they are forfeited. Switching to an annual subscription is
+                            governed by Section 5.3 a);</li>
+                        <li>b) under an <strong class="text-dark">annual subscription</strong> the Provider grants the
+                            allowance <strong class="text-dark">in a single lump sum</strong> at the start of the
+                            subscription term. The allowance granted is
+                            <strong class="text-dark">6,000 credits</strong>, or
+                            <strong class="text-dark">6,250 credits</strong> where the subscription was started with a
+                            coupon code, which figure includes the 100 credits granted during the trial period. This
+                            allowance is <strong class="text-dark">valid for 12 months from the date it is granted,
+                            i.e. until the end of the subscription term</strong>, and within that term the User may
+                            use it freely, at their own pace, with no monthly cap. Credits left unused from the
+                            allowance expire at the end of the subscription term and do not roll over into the
+                            renewed term.</li>
+                    </ul>
+                    <p class="mt-2">Where an individual monthly allowance has been agreed, the annual allowance is
+                        <strong class="text-dark">twelve times</strong> that monthly allowance.</p>
+                    <p class="mt-2">4.9. The User may purchase extra credits in addition to the allowance included in
+                        the subscription fee. Extra credits are valid for 365 days from the date of purchase and
+                        expire unused thereafter. If the subscription is cancelled, unused extra credits are also
+                        forfeited at the end of the subscription period.</p>
+                    <p class="mt-2">4.10. The User can review their current credit balance, credit usage history and
+                        the expiry date of credits at any time in the Usage section of the Content Ninja
+                        interface.</p>
+                    <p class="mt-2">4.11. If the User has used up the allowance included in the subscription fee and
+                        does not purchase extra credits, the AI-based content generation features are unavailable
+                        until the next allowance becomes available — until the start of the next month under a monthly
+                        subscription, and until the renewal of the subscription term under an annual subscription.
+                        Other, non-AI features of the system remain available.</p>
+                    <p class="mt-2">4.12. The Provider may change the subscription fee and the content of the
+                        subscription tiers. Such a change does not affect a billing period that has already started
+                        and been paid for. The Provider will notify the User by e-mail
+                        <strong class="text-dark">at least 30 days</strong> before the change takes effect. If the
+                        User does not accept the change, they may cancel their subscription before it takes effect;
+                        failing to cancel and paying the fee for the next period constitutes acceptance of the
+                        change.</p>
+                </div>
+
+                <!-- 5. -->
+                <div class="p-8 doc-section">
+                    <h2>5. Cancellation, changing plans and refunds</h2>
+                    <p>5.1. The User may <strong class="text-dark">cancel their subscription at any time</strong>,
+                        without giving reasons, from the Content Ninja interface.</p>
+                    <p class="mt-2">5.2. Cancellation <strong class="text-dark">takes effect on the last day of the
+                        subscription term already paid for</strong>. Until that date the User’s account remains active
+                        and the Service may be used in full and without restriction. In the case of an annual
+                        subscription this means that the cancellation takes effect at the end of the 12-month term
+                        paid for.</p>
+                    <p class="mt-2">5.3. <strong class="text-dark">Changing plans.</strong> The User may switch between
+                        the monthly and the annual subscription as follows:</p>
+                    <ul>
+                        <li>a) a switch <strong class="text-dark">from a monthly to an annual subscription</strong>
+                            takes effect immediately; the Provider credits the unused, pro-rata portion of the fee for
+                            the month already started against the fee of the annual subscription. Any
+                            <strong class="text-dark">monthly credit allowance left unused</strong> at the time of the
+                            switch <strong class="text-dark">is not forfeited</strong>: the Provider extends its
+                            expiry to the end of the new annual subscription term, so that it is available to the User
+                            in addition to the annual allowance under Section 4.8 b);</li>
+                        <li>b) a switch <strong class="text-dark">from an annual to a monthly subscription</strong>
+                            takes effect only from the next renewal date, i.e. upon expiry of the 12-month term paid
+                            for; no pro-rata portion of the annual fee is credited or refunded.</li>
+                    </ul>
+                    <p class="mt-2">5.4. <strong class="text-dark">Exclusion of refunds.</strong> Subscription fees
+                        already paid are <strong class="text-dark">non-refundable, in whole or in part</strong>. This
+                        also applies to the fee for an annual subscription paid in one lump sum in advance, including
+                        where the User cancels before the end of the subscription term or does not use, or only partly
+                        uses, the Service during that term.</p>
+                    <p class="mt-2">5.5. <strong class="text-dark">Legal basis for the exclusion of refunds.</strong>
+                        Under Section 3.2 the Service may be used for business purposes only: the User is a legal
+                        entity, sole proprietor or other organisation using the Service within its trade, business,
+                        craft or profession. The User therefore <strong class="text-dark">does not qualify as a
+                        consumer</strong> within the meaning of Section 8:1 (1) point 3 of Act V of 2013 on the Civil
+                        Code, and consequently <strong class="text-dark">is not entitled to the fourteen-day right of
+                        withdrawal and termination available to consumers</strong> under
+                        <strong class="text-dark">Government Decree 45/2014 (II. 26.)</strong> on the detailed rules of
+                        contracts between consumers and businesses. That decree does not apply to this contract.</p>
+                    <p class="mt-2">5.6. This Section 5 does not affect any rights the User has under mandatory
+                        law.</p>
+                </div>
+
+                <!-- 6. -->
+                <div class="p-8 doc-section">
+                    <h2>6. Acceptable use</h2>
+                    <p>6.1. The User must use the Service lawfully, for its intended purpose and in compliance with
+                        all applicable legislation.</p>
+                    <p class="mt-2">6.2. It is prohibited to generate, upload or publish through the Service any
+                        content that is unlawful, misleading or deceptive, constitutes spam, infringes the
+                        intellectual property or other rights of third parties, or violates the policies of the
+                        platforms to which content is published — in particular the Meta Terms of Service, Community
+                        Standards, Advertising Standards and Platform Terms applicable to Facebook and Instagram,
+                        the TikTok Terms of Service and Community Guidelines, and the YouTube Terms of Service and
+                        Community Guidelines.</p>
+                    <p class="mt-2">6.3. The User is solely responsible for the content they generate, approve and
+                        publish through the Service, including its accuracy and legal compliance.</p>
+                    <p class="mt-2">6.4. It is prohibited to reverse-engineer, copy or resell the Service, to
+                        circumvent its technical limitations (including credit limits), or to abuse it in any other
+                        way. The Provider may suspend or restrict accounts engaged in such conduct.</p>
+                    <p class="mt-2">6.5. <strong class="text-dark">Sending newsletters.</strong> Where the User sends
+                        newsletters or other electronic marketing through the Service,
+                        <strong class="text-dark">the User is solely responsible</strong> for ensuring that recipients
+                        are on the list with valid, demonstrable consent, that an unsubscribe option is provided, and
+                        that the sending complies with the GDPR, Hungarian Act XLVIII of 2008 on the basic conditions
+                        of commercial advertising and Act CVIII of 2001 on electronic commerce services. The Provider
+                        does not verify, and is not obliged to verify, the origin of mailing lists. Abusive sending
+                        constitutes a material breach of these Terms.</p>
+                    <p class="mt-2">6.6. <strong class="text-dark">Writing to external systems.</strong> Publishing
+                        blog articles and updating product descriptions and category pages
+                        <strong class="text-dark">modify data in the User’s own webshop or website</strong>. These
+                        operations are
+                        triggered solely by the User’s approval; the User is responsible for the content written back
+                        or published, for its accuracy and for its legal compliance. The Provider recommends that the
+                        User back up their webshop or website before any large-scale modification.</p>
+                    <p class="mt-2">6.7. <strong class="text-dark">Third-party personal data.</strong> Where the User
+                        uploads material containing personal data (e.g. photographs, mailing lists, customer data) to
+                        the Service or connects it from an external system, the User
+                        <strong class="text-dark">warrants that it has an appropriate legal basis and
+                        authorisation</strong> to do so and that it has properly informed the data subjects.</p>
+                </div>
+
+                <!-- 7. -->
+                <div class="p-8 doc-section">
+                    <h2>7. Third-party platforms</h2>
+                    <p>7.1. Publishing to social channels requires the User to connect their own social media
+                        accounts, pages or channels to the Service. Use of these platforms is additionally subject
+                        to the respective platform operator’s own terms and policies, which the User must accept
+                        and comply with independently of these Terms:</p>
+                    <ul>
+                        <li>a) <strong class="text-dark">Facebook and Instagram</strong> — the
+                            <a href="https://www.facebook.com/legal/terms" target="_blank" rel="noopener">Meta Terms
+                            of Service</a> and the applicable Meta Community Standards;</li>
+                        <li>b) <strong class="text-dark">TikTok</strong> — the
+                            <a href="https://www.tiktok.com/legal/page/eea/terms-of-service/en" target="_blank" rel="noopener">TikTok
+                            Terms of Service</a> and
+                            <a href="https://www.tiktok.com/community-guidelines" target="_blank" rel="noopener">Community
+                            Guidelines</a>;</li>
+                        <li>c) <strong class="text-dark">YouTube</strong> — the
+                            <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of
+                            Service</a> (see also Section 7.2).</li>
+                    </ul>
+                    <p class="mt-2">Certain features of the Service connect to further external accounts of the User: the
+                        webshop platform or the content management system of the website (the current list of webshop
+                        platforms and content management systems supported by the Service is available on the
+                        Provider’s website) and the newsletter provider (currently MailerLite or SalesAutopilot). The use of these systems is also subject to the respective
+                        provider’s own terms, which the User accepts and complies with independently. The Provider is
+                        not liable for the availability, operation or interface changes of these systems.</p>
+                    <p class="mt-2">7.2. <strong class="text-dark">YouTube.</strong> By connecting a YouTube
+                        channel, and by the first video upload made through the Service, the User
+                        <strong class="text-dark">expressly agrees to be bound by the
+                        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of
+                        Service</a></strong> and undertakes to comply with them. Content Ninja
+                        <strong class="text-dark">uses YouTube API Services</strong>; Google’s processing of data is
+                        governed by the
+                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy
+                        Policy</a>. Sections 2.14 and 11.3 of the <a href={privacy}>Privacy Policy</a> explain what
+                        YouTube data the Provider processes, for how long it is retained and how access can be
+                        withdrawn — including the Provider’s <strong class="text-dark">Limited Use</strong>
+                        commitment. The User may revoke access at any time in the Service or in their
+                        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google
+                        security settings</a>.</p>
+                    <p class="mt-2">7.3. <strong class="text-dark">TikTok.</strong> By connecting a TikTok account,
+                        the User agrees to the
+                        <a href="https://www.tiktok.com/legal/page/eea/terms-of-service/en" target="_blank" rel="noopener">TikTok
+                        Terms of Service</a> and undertakes to comply with the TikTok Community Guidelines,
+                        including the disclosure obligations applicable to commercial and branded content. The User
+                        may revoke access at any time in the Service or in their TikTok account settings.</p>
+                    <p class="mt-2">7.4. The Provider is not affiliated with, endorsed by or sponsored by Meta
+                        Platforms, TikTok, Google / YouTube or any other platform operator; platform names and marks
+                        are used for identification purposes only, in accordance with the respective owner’s brand
+                        guidelines.</p>
+                    <p class="mt-2">7.5. The Provider assumes no responsibility for the availability of third-party
+                        platforms, for changes to their interfaces, APIs, terms or policies, or for any restriction
+                        or suspension of the User’s platform accounts. Such events do not constitute a defect of the
+                        Service.</p>
+                    <p class="mt-2" id="post-boosting">7.6. <strong class="text-dark">Ads on Meta’s platforms (post
+                        boosting).</strong> From the Service, the User may create and manage ads with their own Meta
+                        ad account — for example, boost (run as an ad) a Facebook or Instagram post they have already
+                        published or scheduled. The following conditions apply:</p>
+                    <ul>
+                        <li>a) The ad is created in the User’s own Meta ad account, between the User and Meta. The
+                            advertiser is the User, not the Provider. Ad spend is billed by Meta directly to the User,
+                            to the payment method of the ad account. The Provider collects no advertising fee, does not
+                            handle the money spent on ads, and receives no share of the spend.</li>
+                        <li>b) By using the feature, the User accepts Meta’s
+                            <a href="https://www.facebook.com/legal/self_service_ads_terms" target="_blank" rel="noopener">Self-Serve
+                            Ad Terms</a>,
+                            <a href="https://transparency.meta.com/policies/ad-standards/" target="_blank" rel="noopener">Advertising
+                            Standards</a> and
+                            <a href="https://www.facebook.com/legal/commercial_terms" target="_blank" rel="noopener">Commercial
+                            Terms</a>. The User is responsible for ensuring that the boosted content complies with
+                            them and with the law (including prohibited and restricted topics).</li>
+                        <li>c) Ads about credit, employment, housing or financial products, and ads about political or
+                            social issues, cannot be started from the Service.</li>
+                        <li>d) Under EU rules, the “advertiser” and the “payer” is the User’s business. The User
+                            provides its name and is responsible for its accuracy.</li>
+                        <li>e) Meta reviews the ad and may reject or restrict it. The Provider has no influence over
+                            this, and is not liable for a rejection, a restriction or the performance of the ad.</li>
+                        <li>f) The spending limits of the Service (monthly limit, maximum per boost, end date,
+                            automatic stop) are aids. Actual spend is calculated by Meta; the final limit on spending
+                            is the budget and end date set at Meta. It is the User’s responsibility to monitor their own
+                            ad account. The Provider accepts no liability for actual spend or for Meta’s billing.</li>
+                        <li>g) The User may stop a boost at any time in the Service or in Meta Ads Manager.</li>
+                        <li>h) Meta access must be renewed every 60 days. With expired access, a running boost cannot
+                            be changed from the Service; Meta stops it on its end date.</li>
+                    </ul>
+                    <p class="mt-2">Section 2.4.1 of the <a href={privacy}>Privacy Policy</a> explains what advertising
+                        data the Provider processes, for how long it is retained and how access can be
+                        withdrawn.</p>
+                </div>
+
+                <!-- 8. -->
+                <div class="p-8 doc-section">
+                    <h2>8. Intellectual property and generated content</h2>
+                    <p>8.1. The Content Ninja software, its interface, source code, design and trademarks are the
+                        exclusive intellectual property of the Provider. The subscription grants the User a limited,
+                        non-exclusive, non-transferable right to use the Service; no other rights are transferred.</p>
+                    <p class="mt-2">8.2. Content generated with the Service (texts, images, posts) belongs to the
+                        User. The User may use the generated content for any purpose without restriction, including
+                        commercial use.</p>
+                    <p class="mt-2">8.3. The Provider claims no ownership of content uploaded by the User or generated
+                        with the help of the Service. The Provider processes such content solely to the extent
+                        necessary to provide the Service.</p>
+                    <p class="mt-2">8.4. <strong class="text-dark">Marking of AI-generated content.</strong> The
+                        Provider marks outputs generated by artificial intelligence in a machine-readable format, as
+                        far as technically feasible, in accordance with Article 50 of Regulation (EU) 2024/1689 on
+                        artificial intelligence. The User acknowledges that, as the publisher of the content,
+                        <strong class="text-dark">the User may also be subject to disclosure obligations</strong> (in
+                        particular for images or videos that deceptively depict real persons or events, and for text
+                        published on matters of public interest), and that complying with those obligations is the
+                        User’s responsibility.</p>
+                    <p class="mt-2">8.5. <strong class="text-dark">No AI training.</strong> The Provider does
+                        <strong class="text-dark">not use the User’s content or data to train artificial intelligence
+                        models</strong>, and under the contractual terms applicable to the AI providers used by the
+                        Service, those providers do not train on the data submitted by the User either.</p>
+                </div>
+
+                <!-- 9. -->
+                <div class="p-8 doc-section">
+                    <h2>9. Warranties and limitation of liability</h2>
+                    <p>9.1. The Provider strives to keep the Service continuously and reliably available but does not
+                        undertake an availability guarantee (SLA). The Service is provided “as is” and “as
+                        available”, to the extent permitted by applicable law.</p>
+                    <p class="mt-2">9.2. The Provider does not warrant the accuracy, completeness or legal compliance
+                        of AI-generated content. Reviewing, using and lawfully applying the generated content is the
+                        sole responsibility of the User. The Provider is not liable if the User uses generated
+                        content for unlawful purposes or in a manner that infringes third-party rights.</p>
+                    <p class="mt-2">9.3. The Provider is not liable for errors or outages arising from the operation
+                        of third-party services (Stripe, social media platforms, AI providers).</p>
+                    <p class="mt-2">9.4. To the extent permitted by law, the Provider’s aggregate liability is in all
+                        cases limited to the amount of the subscription fee paid by the affected User in the last one
+                        month. Nothing in these Terms excludes or limits liability that cannot be excluded or limited
+                        under mandatory law (including liability for damage caused intentionally or harming human
+                        life, physical integrity or health).</p>
+                    <p class="mt-2">9.5. The Provider is not liable for any failure, suspension or restriction of the
+                        Service resulting from force majeure. Force majeure includes in particular: natural disaster,
+                        war, strike, epidemic, official measures, cyber-attack, as well as outages or service
+                        interruptions of third-party providers used by the Provider (including in particular AI
+                        providers, social media platforms, payment providers and hosting providers) that are beyond
+                        the Provider’s control.</p>
+                    <p class="mt-2">9.6. The Provider is not liable for data loss or erroneous modification occurring
+                        in external systems connected by the User (webshop, website, newsletter provider, social media
+                        platform) where this results from the execution of an operation approved by the User.</p>
+                    <p class="mt-2">9.7. Actual delivery of newsletters is the responsibility of the User’s newsletter
+                        provider. The Provider is responsible for correctly initiating the send, but not for delivery,
+                        spam classification or restrictions imposed by that provider.</p>
+                </div>
+
+                <!-- 10. -->
+                <div class="p-8 doc-section">
+                    <h2>10. Term and termination</h2>
+                    <p>10.1. The contract is concluded for an indefinite term and remains in force as long as the User
+                        maintains an active subscription.</p>
+                    <p class="mt-2">10.2. The User may terminate the contract at any time by cancelling their
+                        subscription (see Section 5) and may request the deletion of their account.</p>
+                    <p class="mt-2">10.3. The Provider may suspend or, in serious cases, terminate the User’s account
+                        with immediate effect if the User materially breaches these Terms — in particular the
+                        acceptable-use rules in Section 6 — uses the Service unlawfully, or fails to pay the
+                        subscription fee. Where reasonable, the Provider will first warn the User and allow a remedy
+                        period.</p>
+                    <p class="mt-2">10.4. Upon termination the User’s access to the Service ceases and unused credits
+                        lapse. Provisions which by their nature survive termination (in particular Sections 8, 9 and
+                        14) remain in effect.</p>
+                </div>
+
+                <!-- 11. -->
+                <div class="p-8 doc-section">
+                    <h2>11. Data protection</h2>
+                    <p>11.1. The Provider processes personal data in accordance with the GDPR. Detailed information on
+                        the processing of the User’s personal data is set out in the <a href={privacy}>Privacy
+                        Policy</a>, which forms an integral part of these Terms.</p>
+                    <p class="mt-2">11.2. Instructions for requesting the deletion of personal data are available on
+                        the <a href={dataDeletion}>Data Deletion Instructions</a> page.</p>
+                    <p class="mt-2">11.3. Where the User processes the personal data of its own customers, subscribers
+                        or other data subjects through the Service, <strong class="text-dark">the User acts as the
+                        controller and the Provider as the processor</strong> in that respect. The processing terms
+                        between the parties are set out in <a href="#annex-1">Annex 1</a> (Data Processing Terms) to
+                        these Terms, which the User accepts upon registration.</p>
+                </div>
+
+                <!-- 12. -->
+                <div class="p-8 doc-section">
+                    <h2>12. Amendments to these Terms</h2>
+                    <p>12.1. The Provider is entitled to unilaterally amend these Terms.</p>
+                    <p class="mt-2">12.2. The Provider will notify Users of any amendment by e-mail at least 15 days
+                        before the amendment takes effect.</p>
+                    <p class="mt-2">12.3. If the User does not accept the amended Terms, they may cancel their
+                        subscription before the amendment takes effect.</p>
+                </div>
+
+                <!-- 13. -->
+                <div class="p-8 doc-section">
+                    <h2>13. Complaints and dispute resolution</h2>
+                    <p>13.1. The User may submit complaints at <a
+                            href="mailto:support@getcontentninja.com">support@getcontentninja.com</a>. The Provider investigates
+                        and responds to complaints within 30 days.</p>
+                    <p class="mt-2">13.2. The parties shall seek to settle any dispute primarily by negotiation.</p>
+                </div>
+
+                <!-- 14. -->
+                <div class="p-8 doc-section">
+                    <h2>14. Governing law and final provisions</h2>
+                    <p>14.1. These Terms and the contract between the parties are governed by
+                        <strong class="text-dark">Hungarian law</strong>, in particular Act V of 2013 on the Civil
+                        Code and Act CVIII of 2001 on certain issues of electronic commerce services.</p>
+                    <p class="mt-2">14.2. For any dispute not settled amicably, the Hungarian courts having
+                        jurisdiction and competence under the general rules shall proceed.</p>
+                    <p class="mt-2">14.3. These Terms are drawn up in Hungarian and English.
+                        <strong class="text-dark">In case of any discrepancy, the Hungarian text prevails.</strong>
+                        They are effective as of the date indicated above and replace all previous versions.</p>
+                </div>
+
+                <!-- Annex 1 -->
+                <div class="p-8 doc-section" id="annex-1">
+                    <h2>Annex 1 — Data Processing Terms</h2>
+                    <p><strong class="text-dark">1. Subject matter.</strong> This Annex sets out the terms required by
+                        Article 28 GDPR for cases where the User (the <strong class="text-dark">Controller</strong>)
+                        processes personal data through the Service and the Provider (the
+                        <strong class="text-dark">Processor</strong>) carries out processing operations on the
+                        Controller’s behalf.</p>
+                    <p class="mt-2"><strong class="text-dark">2. Nature and purpose of the processing.</strong>
+                        Producing and publishing marketing content, compiling and sending newsletter campaigns,
+                        processing webshop and website data, and the storage and technical operations necessary to provide the
+                        Service.</p>
+                    <p class="mt-2"><strong class="text-dark">3. Duration of the processing.</strong> For the term of
+                        the subscription, or until the Controller instructs deletion.</p>
+                    <p class="mt-2"><strong class="text-dark">4. Categories of data subjects.</strong> The
+                        Controller’s newsletter subscribers, customers and contact persons, and persons appearing in
+                        material uploaded by the Controller.</p>
+                    <p class="mt-2"><strong class="text-dark">5. Types of personal data.</strong> Name, e-mail
+                        address, other fields present in the mailing list, likenesses appearing in uploaded media
+                        files, and any other data provided by the Controller.</p>
+                    <p class="mt-2"><strong class="text-dark">6. Processing on instructions.</strong> The Processor
+                        processes personal data solely on the documented instructions of the Controller — including
+                        operations carried out through the interface of the Service — unless required to do otherwise
+                        by Union or Member State law; in that case the Processor informs the Controller beforehand,
+                        unless the law prohibits it.</p>
+                    <p class="mt-2"><strong class="text-dark">7. Confidentiality.</strong> The Processor ensures that
+                        persons authorised to access the data have committed themselves to confidentiality.</p>
+                    <p class="mt-2"><strong class="text-dark">8. Security measures.</strong> The Processor applies the
+                        measures required by Article 32 GDPR, in particular: storage of data within the EU;
+                        per-user, database-level isolation (row-level security); encrypted storage of access keys and
+                        tokens (AES-256-GCM); encrypted transmission (TLS); logging and access control; daily
+                        backups.</p>
+                    <p class="mt-2"><strong class="text-dark">9. Sub-processors.</strong> The Controller gives general
+                        authorisation for the engagement of sub-processors. The current list of sub-processors
+                        engaged is available in Section 5 of the <a href={privacy}>Privacy Policy</a>. In the event of
+                        a change, the Processor publishes a notice <strong class="text-dark">at least 30 days</strong>
+                        in advance, against which the Controller may object; in the event of an objection the
+                        Controller may terminate its subscription.</p>
+                    <p class="mt-2"><strong class="text-dark">10. Data subject rights.</strong> The Processor assists
+                        the Controller in fulfilling data subject requests through the features of the Service and, if
+                        needed, through reasonable cooperation. If such a request reaches the Processor, it forwards
+                        the request to the Controller and does not fulfil it independently.</p>
+                    <p class="mt-2"><strong class="text-dark">11. Personal data breach.</strong> The Processor
+                        notifies the Controller of any personal data breach it becomes aware of
+                        <strong class="text-dark">without undue delay and no later than 48 hours</strong>, and
+                        provides the information necessary for notification.</p>
+                    <p class="mt-2"><strong class="text-dark">12. Deletion or return.</strong> On termination of the
+                        relationship the Processor deletes or returns the personal data at the Controller’s choice,
+                        no later than <strong class="text-dark">within 30 days</strong>, unless retention is required
+                        by law.</p>
+                    <p class="mt-2"><strong class="text-dark">13. Audit.</strong> The Processor makes available to the
+                        Controller the information necessary to demonstrate compliance with this Annex and — subject
+                        to reasonable prior notice, at most once a year, and without unreasonable disruption of
+                        business operations — allows for audits.</p>
+                    <p class="mt-2"><strong class="text-dark">14. Transfers to third countries.</strong> Where data is
+                        transferred to a third country, the transfer takes place on the basis of an adequacy decision
+                        of the European Commission or Standard Contractual Clauses (SCC); details are set out in
+                        Section 6 of the <a href={privacy}>Privacy Policy</a>.</p>
+                </div>
+
+            </div>
+        </div>
+  </main>
+
+  <Footer locale={locale} page={page} />
+</BaseLayout>
+
+<style>
+  .doc-section h2 { font-size: 1rem; font-weight: 700; color: #1e1e2f; margin-bottom: 0.75rem; }
+  .doc-section p { font-size: 0.875rem; color: #4a4a68; line-height: 1.75; margin-top: 0.5rem; }
+  .doc-section p:first-of-type { margin-top: 0; }
+  .doc-section a { color: #6c5ce7; text-decoration: underline; }
+  .doc-section ul { list-style: none; padding-left: 0.75rem; margin-top: 0.5rem; }
+  .doc-section ul li { font-size: 0.875rem; color: #4a4a68; line-height: 1.75; margin-top: 0.35rem; }
+</style>
