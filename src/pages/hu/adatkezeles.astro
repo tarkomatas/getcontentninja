@@ -29,13 +29,15 @@ const privacyEn = pathFor('privacy', 'en');
 
       <div class="mb-10">
         <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Adatkezelési tájékoztató</h1>
-        <p class="text-sm text-muted">Közzétéve: 2026. szeptember 9. · Utoljára frissítve: 2026. november 30. · Hatályos: 2026. november 30-tól · Digitallwork.hu Kft. (cégjegyzékszám: 01-09-426906, adószám: 32489819-2-43)</p>
+        <p class="text-sm text-muted">Közzétéve: 2026. szeptember 9. · Utoljára frissítve: 2026. december 30. · Hatályos: 2026. november 30-tól, az ElevenLabs új tevékenysége 2027. január 29-től · Digitallwork.hu Kft. (cégjegyzékszám: 01-09-426906, adószám: 32489819-2-43)</p>
         <p class="text-sm text-muted mt-2">
           <strong class="text-dark">A TikTok- és a YouTube-integrációról szóló pontok (2.13., 2.14., 11.2., 11.3.),
           valamint a poszt-kiemelésről szóló 2.4.1. pont a közzététel napjától, az adott csatorna, illetve a Meta
           hirdetési fiók bekötésének pillanatától alkalmazandók</strong> — a tájékoztatásnak már az első bekötéskor
           teljesnek kell lennie. A 2026. október 19-i hatály az 5. pont adatfeldolgozói
           listájának bővítésére vonatkozik (30 napos kifogásolási idő, ÁSZF 1. számú melléklet 9. pont).
+          Ugyanezért az ElevenLabs új tevékenysége (feltöltött videók hangsávjának szöveggé alakítása)
+          <strong class="text-dark">2027. január 29-től</strong> alkalmazandó; addig nem kap feltöltött videóból hangot.
         </p>
         <p class="text-sm text-muted mt-2">
           A tájékoztató magyar és angol nyelven érhető el; eltérés esetén a magyar szöveg az irányadó. Az angol
@@ -598,7 +600,7 @@ const privacyEn = pathFor('privacy', 'en');
                 <tr class="border-b border-border hover:bg-light/60 transition-colors">
                   <td class="px-4 py-3 text-dark font-medium border-l border-r border-border">Eleven Labs Inc. (ElevenLabs)</td>
                   <td class="px-4 py-3 text-muted border-r border-border">USA</td>
-                  <td class="px-4 py-3 text-body border-r border-border">AI hanggenerálás (szövegfelolvasás) a narrátorvideóhoz</td>
+                  <td class="px-4 py-3 text-body border-r border-border">AI hanggenerálás (szövegfelolvasás) a narrátorvideóhoz; a felhasználó által feltöltött videók hangsávjának szöveggé alakítása (felirat készítése, videó szerkesztése)</td>
                 </tr>
                 <tr class="border-b border-border hover:bg-light/60 transition-colors">
                   <td class="px-4 py-3 text-dark font-medium border-l border-r border-border">Shotstack Pty Ltd</td>
@@ -693,6 +695,14 @@ const privacyEn = pathFor('privacy', 'en');
             <strong class="text-dark">szerződés teljesítése</strong>.
           </p>
           <p class="mt-3">
+            <strong class="text-dark">Megjegyzés a feltöltött videók hangjáról (2027. január 29-től):</strong> a felirat
+            készítéséhez és a videó szerkesztéséhez a feltöltött videó hangsávját szöveggé alakíttatjuk az
+            ElevenLabsszel. <strong class="text-dark">Az átadott adat a feltöltött videó hangja, benne a hallható személyek
+            hangja és az elhangzottak.</strong> Az elkészült átiratot a videó adatai között tároljuk. Jogalap:
+            <strong class="text-dark">szerződés teljesítése</strong>; a videóban hallható más személyek adatait a felhasználó
+            nevében, adatfeldolgozóként kezeljük (ÁSZF <a href={`${terms}#melleklet-1`}>1. számú melléklet</a>).
+          </p>
+          <p class="mt-3">
             <strong class="text-dark">Megjegyzés a Meta Platformsról:</strong> amikor a Szolgáltatás tartalmat tesz
             közzé a Facebook-oldaladon vagy Instagram-fiókodban, a nevedben statisztikát és hozzászólásokat
             olvas, illetve a posztodat a saját hirdetési fiókodból kiemeli, a Meta Platforms ezeket az adatokat
@@ -753,8 +763,8 @@ const privacyEn = pathFor('privacy', 'en');
               <strong class="text-dark">Ausztráliába</strong> (Shotstack) és az egyéb harmadik országokba
               (DataForSEO) irányuló továbbítás alapja az Európai Bizottság
               <strong class="text-dark">általános szerződési feltételei (SCC)</strong>, a szükséges kiegészítő
-              intézkedésekkel. Ezekhez a szolgáltatókhoz kizárólag a generálás bemenetei kerülnek (szöveg, kép,
-              hang-szöveg), fiók-azonosító és hozzáférési token soha.
+              intézkedésekkel. Ezekhez a szolgáltatókhoz kizárólag a generálás bemenetei (szöveg, kép,
+              hang-szöveg) és a szöveggé alakítandó hang kerülnek, fiók-azonosító és hozzáférési token soha.
             </li>
             <li><strong class="text-dark">Elkülönítés:</strong> az adatok felhasználónként / munkatérenként, adatbázis-szinten elkülönülnek (sor-szintű biztonság, RLS).</li>
             <li><strong class="text-dark">Titkosítás:</strong> minden platform-hozzáférési token (Meta felhasználói és oldal-tokenek, TikTok- és YouTube-hozzáférési és -megújítási kulcsok, webáruház- és hírlevél API-kulcsok, WordPress-alkalmazásjelszavak) AES-256-GCM titkosítással tárolódik; az átvitelt TLS védi.</li>
@@ -957,13 +967,21 @@ const privacyEn = pathFor('privacy', 'en');
             hatálybalépés előtt legalább <strong class="text-dark">15 nappal</strong> közzétesszük; új adatfeldolgozó
             bekötéséről az ÁSZF <a href={`${terms}#melleklet-1`}>1. számú mellékletének</a> 9. pontja szerint legalább
             <strong class="text-dark">30 nappal</strong> előre értesítést teszünk közzé. Ez a változat
-            <strong class="text-dark">2026. november 30-tól</strong> hatályos (közzététel: 2026. szeptember 9., utolsó frissítés: 2026. november 30.). A
+            <strong class="text-dark">2026. november 30-tól</strong> hatályos, az ElevenLabs új tevékenysége
+            <strong class="text-dark">2027. január 29-től</strong> (közzététel: 2026. szeptember 9., utolsó frissítés: 2026. december 30.). A
             tájékoztató magyar és angol nyelven érhető el; eltérés esetén a
             <strong class="text-dark">magyar szöveg az irányadó</strong>.
           </p>
 
           <p class="font-semibold text-dark text-sm mt-6 mb-1">12.1. Változásnapló</p>
           <ul>
+            <li>
+              <strong class="text-dark">2027. január 29.</strong> — Az 5. pontban az <strong class="text-dark">Eleven Labs Inc.</strong>
+              (ElevenLabs) tevékenysége kiegészült a <strong class="text-dark">felhasználó által feltöltött videók hangsávjának
+              szöveggé alakításával</strong> (felirat készítése, videó szerkesztése). Átadott adat: a feltöltött videó
+              hangja, benne a hallható személyek hangja és az elhangzottak. A táblázat alá megjegyzés került, és
+              ehhez igazodott a 6. pont. Új adatfeldolgozó nincs. Közzétéve: 2026. december 30.
+            </li>
             <li>
               <strong class="text-dark">2026. november 30.</strong> — A 2.1. pont kiegészült a
               <strong class="text-dark">belépési napokkal</strong>: a szolgáltatás használatának napjait a fiók élete alatt

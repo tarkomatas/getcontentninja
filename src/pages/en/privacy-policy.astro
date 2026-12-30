@@ -29,12 +29,14 @@ const privacyHu = pathFor('privacy', 'hu');
 
       <div class="mb-10">
         <h1 class="text-3xl md:text-4xl font-extrabold mb-2">Privacy Policy</h1>
-        <p class="text-sm text-muted">Published: 9 September 2026 · Last updated: 30 November 2026 · Effective: 30 November 2026 · Digitallwork.hu Kft. (company reg. no. 01-09-426906, VAT no. 32489819-2-43)</p>
+        <p class="text-sm text-muted">Published: 9 September 2026 · Last updated: 30 December 2026 · Effective: 30 November 2026; new ElevenLabs activity from 29 January 2027 · Digitallwork.hu Kft. (company reg. no. 01-09-426906, VAT no. 32489819-2-43)</p>
         <p class="text-sm text-muted mt-2">
           <strong class="text-dark">The sections on the TikTok and YouTube integration (2.13, 2.14, 11.2, 11.3) and
           Section 2.4.1 on post boosting apply from the date of publication, as of the moment the given channel or
           the Meta ad account is connected</strong> — the notice must be complete at the first connection. The 19 October 2026 effective date concerns the extension of the
           processor list in Section 5 (30-day objection period, point 9 of Annex 1 to the Terms).
+          For the same reason, the new activity of ElevenLabs (transcribing the audio track of uploaded videos)
+          applies from <strong class="text-dark">29 January 2027</strong>; until then it receives no audio from uploaded videos.
         </p>
         <p class="text-sm text-muted mt-2">
           This policy is available in Hungarian and English. In case of any discrepancy, the
@@ -595,7 +597,7 @@ const privacyHu = pathFor('privacy', 'hu');
                 <tr class="border-b border-border hover:bg-light/60 transition-colors">
                   <td class="px-4 py-3 text-dark font-medium border-l border-r border-border">Eleven Labs Inc. (ElevenLabs)</td>
                   <td class="px-4 py-3 text-muted border-r border-border">USA</td>
-                  <td class="px-4 py-3 text-body border-r border-border">AI voice generation (text-to-speech) for narrated video</td>
+                  <td class="px-4 py-3 text-body border-r border-border">AI voice generation (text-to-speech) for narrated video; transcribing the audio track of videos uploaded by the user (creating subtitles, video editing)</td>
                 </tr>
                 <tr class="border-b border-border hover:bg-light/60 transition-colors">
                   <td class="px-4 py-3 text-dark font-medium border-l border-r border-border">Shotstack Pty Ltd</td>
@@ -691,6 +693,14 @@ const privacyHu = pathFor('privacy', 'hu');
             <strong class="text-dark">performance of contract</strong>.
           </p>
           <p class="mt-3">
+            <strong class="text-dark">Note on the audio of uploaded videos (from 29 January 2027):</strong> to create subtitles
+            and edit the video, we have the audio track of the uploaded video transcribed by ElevenLabs.
+            <strong class="text-dark">The data transferred is the audio of the uploaded video, including the voices of the people
+            heard in it and what they say.</strong> We store the resulting transcript with the video's data. Legal
+            basis: <strong class="text-dark">performance of contract</strong>; we process the data of other people heard in the
+            video on the user's behalf, as a processor (<a href={`${terms}#annex-1`}>Annex 1</a> to our Terms).
+          </p>
+          <p class="mt-3">
             <strong class="text-dark">Note on Meta Platforms:</strong> when the Service publishes content to your
             Facebook Page or Instagram account, reads insights and comments on your behalf, or boosts your post from
             your own ad account, Meta Platforms
@@ -750,7 +760,8 @@ const privacyHu = pathFor('privacy', 'hu');
               <strong class="text-dark">Singapore</strong> (MiniMax), <strong class="text-dark">Australia</strong>
               (Shotstack) and other third countries (DataForSEO) are based on the European Commission's
               <strong class="text-dark">Standard Contractual Clauses (SCC)</strong> with the necessary supplementary
-              measures. Only the inputs of generation (text, image, narration script) are sent to these providers —
+              measures. Only the inputs of generation (text, image, narration script) and the audio to be
+              transcribed are sent to these providers —
               never account identifiers or access tokens.
             </li>
             <li><strong class="text-dark">Isolation:</strong> data is separated per user / workspace at the database level (row-level security, RLS).</li>
@@ -951,13 +962,21 @@ const privacyHu = pathFor('privacy', 'hu');
             <strong class="text-dark">15 days</strong> before they take effect; where a new processor is engaged, we
             publish notice at least <strong class="text-dark">30 days</strong> in advance, in line with Section 9 of
             <a href={`${terms}#annex-1`}>Annex 1</a> to our Terms. This version is effective from
-            <strong class="text-dark">30 November 2026</strong> (published on 9 September 2026, last updated on 30 November 2026). The policy is
+            <strong class="text-dark">30 November 2026</strong>, and the new activity of ElevenLabs from
+            <strong class="text-dark">29 January 2027</strong> (published on 9 September 2026, last updated on 30 December 2026). The policy is
             available in Hungarian and English; in case of any discrepancy, the
             <a href={privacyHu}>Hungarian text</a> prevails.
           </p>
 
           <p class="font-semibold text-dark text-sm mt-6 mb-1">12.1. Change log</p>
           <ul>
+            <li>
+              <strong class="text-dark">29 January 2027</strong> — The activity of <strong class="text-dark">Eleven Labs Inc.</strong>
+              (ElevenLabs) in Section 5 was extended with <strong class="text-dark">transcribing the audio track of videos
+              uploaded by the user</strong> (creating subtitles, video editing). Data transferred: the audio of the
+              uploaded video, including the voices of the people heard in it and what they say. A note was added below
+              the table, and Section 6 was aligned accordingly. No new processor. Published: 30 December 2026.
+            </li>
             <li>
               <strong class="text-dark">30 November 2026</strong> — Section 2.1 now covers
               <strong class="text-dark">log-in days</strong>: we store the days on which you use the service for the lifetime
